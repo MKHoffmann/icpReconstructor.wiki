@@ -2,13 +2,13 @@
 
 The `Polynome3Torch` class represents a parameterization of degree 3 polynomials using PyTorch. The parameters represent the function's values and slopes at the start and end of the domain.
 Each row of `u_p` corresponds to this curvature's `[u(s0), u'(s0), u(s1), u'(s1))]`. The function is then defined as
-$u(s) = a(s-s0)^3 + b(s-s0)^2 + c(s-s0) + d$ with
+$u(s) = a(s-s0)^3 + b(s-s0)^2 + c(s-s0) + d$ with:
 
 $$ T = s1-s0 $$
 
-$$ a = {(2u(s0) - 2u(s1) + Tu'(s0) + Tu'(s1)) \over T^3} $$
+$$ a = (2u(s0) - 2u(s1) + Tu'(s0) + Tu'(s1)) {1\over T^3} $$
 
-$$ b = {-(3u(s0) - 3u(s1) + 2Tu'(s0) + Tu'(s1)) \over (T^2)} $$
+$$ b = -(3u(s0) - 3u(s1) + 2Tu'(s0) + Tu'(s1)) {1\over T^2}  $$
 
 $$ c = u'(s0) $$
 
