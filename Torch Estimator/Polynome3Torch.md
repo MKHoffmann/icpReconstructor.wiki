@@ -24,7 +24,7 @@ $$ d = u(s0) $$
 - **Description:** Initializes an instance of the `Polynome3Torch` class.
 
 - **Arguments:**
-  - `n` (int): The number of polynomials used to approximate the cannula. Typically set to the number of tubes.
+  - `n` (int): The number of polynomials used to approximate the CTCR. Typically set to the number of tubes.
   - `u_p` (str or n-by-4 tensor, optional): Optional initialization of the curvature parameters. If not provided, random initialization or zero initialization can be performed.
   - `optimize` (boolean, default=True): If `True`, the parameters are optimized during training.
   - `continuous` (boolean, default=False): If `True`, the polynomials are forced to be continuous.
@@ -32,7 +32,7 @@ $$ d = u(s0) $$
   - `end_no_curvature` (boolean, default=False): If `True`, the last polynomial is forced to be 0, resulting in no curvature.
 
 - **Attributes:**
-  - `n` (int): The number of polynomials used to approximate the cannula. Typically set to the number of tubes.
+  - `n` (int): The number of polynomials used to approximate the CTCR. Typically set to the number of tubes.
   - `u_p` (str or n-by-4 tensor, optional): Optional initialization of the curvature parameters. If not provided, random initialization or zero initialization can be performed.
 
 

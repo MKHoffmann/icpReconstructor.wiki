@@ -1,6 +1,6 @@
 # TorchCurvatureEstimator Class
 
-The `TorchCurvatureEstimator` class implements a PyTorch-based estimator for the curvature of a cannula. It is designed for reconstructing the backbone of a Curved Tube Cannula Reconstruction (CTCR) by integrating Serret-Frenet formulas and projecting the resulting 3D curve onto provided images. This class allows for parameterization of the curvature and various customization options.
+The `TorchCurvatureEstimator` class implements a PyTorch-based estimator for the curvature of a CTCR. It is designed for reconstructing the backbone of a Curved Tube CTCR Reconstruction (CTCR) by integrating Serret-Frenet formulas and projecting the resulting 3D curve onto provided images. This class allows for parameterization of the curvature and various customization options.
 The `TorchCurvatureEstimator` class inherits from `torch.nn.Module`, so it can be treated like neural networks in standard PyTorch, allowing the optimization using all the tools PyTorch provides. This includes saving and loading, optimizers like ADAM, or learning rate schedulers.
 
 ## Class Overview
@@ -21,8 +21,8 @@ def __init__(self, l, camera_calibration_parameters, p0=torch.zeros(3, 1), p0_pa
 - `R0_parametric` (boolean): If True, the initial orientation R0 is estimated as well.
 - `ux, uy, uz` (n-by-4 tensor or TorchCurvature): Initial guesses for the parameters of the curvature functions for the x, y, and z curvatures. If set to None, they are either initialized as 0s or uniformly distributed between -5 and 5 if random_init is True.
 - `optimize` (list of booleans): List of booleans indicating whether to optimize the corresponding curvature components [ux, uy, uz].
-- `n_steps` (int): Number of intermediate steps to evaluate the reconstructed cannula at. Higher values can lead to better solutions but require more computation.
-- `w` (double): Weighting of the two cost functions (0 for only tracking pixel distances to the cannula).
+- `n_steps` (int): Number of intermediate steps to evaluate the reconstructed CTCR at. Higher values can lead to better solutions but require more computation.
+- `w` (double): Weighting of the two cost functions (0 for only tracking pixel distances to the CTCR).
 - `method` (str): Integration method for reconstruction, such as "midpoint" or others.
 - `dist_norm` (int): Order of the metric used to penalize distances. Higher values give more cost to large errors.
 - `continuous_u` (list of 3 booleans): If True, the corresponding curvature `[ux, uy, uz]` is enforced to be continuous.
@@ -57,14 +57,14 @@ def __init__(self, l, camera_calibration_parameters, p0=torch.zeros(3, 1), p0_pa
 
 #### `integrate(self, s_val=None)`
 
-- **Description:** This function computes the solution of the integration process to obtain the 3D curve of the cannula. Integration is performed only if the previous curvature parameters have changed or if the integration scheme has changed.
+- **Description:** This function computes the solution of the integration process to obtain the 3D curve of the CTCR. Integration is performed only if the previous curvature parameters have changed or if the integration scheme has changed.
 
 - **Arguments:**
   - `self` (CannulaTorchCurvatureEstimator): The calling `CannulaTorchCurvatureEstimator` object.
   - `s_val` (tensor, optional): If values for the arclength are given, the integration scheme is evaluated at these points instead of the ones used in the original integration.
 
 - **Returns:**
-  - If `s_val` is `None`, the function returns the solution of the integration process, representing the 3D curve of the cannula as a tensor. If `s_val` is provided, it returns the solution evaluated at the specified arclength points.
+  - If `s_val` is `None`, the function returns the solution of the integration process, representing the 3D curve of the CTCR as a tensor. If `s_val` is provided, it returns the solution evaluated at the specified arclength points.
 
 #### `forward(self, s, x)`
 
@@ -102,21 +102,3 @@ estimator = CannulaTorchCurvatureEstimator(...)
 projected_points = estimator.get_pixelpoints()
 
 
-## Usage
-
-Subclasses of `TorchCurvature` should provide concrete implementations of the `get_u_fun` method. These implementations should return a PyTorch tensor representing a parameterized curvature function for a specific curve or purpose.
-
-```python
-from torch import nn
-from abc import ABC, abstractmethod
-
-class CustomCurvature(TorchCurvature):
-    def get_u_fun(self, idx, t0, t1):
-        # Implement the parameterized curvature function here using PyTorch operations.
-        # Return the computed curvature as a PyTorch tensor.
-		def u_fun(s):
-			# Returns the curvature at the given arclength s
-
-# Example usage of CustomCurvature
-curvature_func = CustomCurvature()
-curvature_result = curvature_func.get_u_fun(0, 0.0, 1.0)
