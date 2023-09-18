@@ -53,8 +53,7 @@ The `set_funs` method is responsible for setting up the curvature function handl
   - `s` (float): The arclength parameter value at which to calculate the skew-symmetric matrix.
 
 - **Returns:**
-  - A skew-symmetric matrix as a 3x3 torch tensor.
-
+  - - `curvature_mat` (3-by-3 tensor): The skew-symmetric matrix containing the curvature functions at the arc-length `s`.
 The u_hat method transforms the parameterized curvature into a skew-symmetric matrix representation based on the arclength s along the reconstructed 3D curve.
 
 #### `integrate(self, s_val=None)`
@@ -73,15 +72,15 @@ The integrate method computes the 3D curve of the cannula using an integration s
 
 #### `forward(self, s, x)`
 
+
 - **Description:** This function represents the right-hand side of the Frenet-Serret ordinary differential equation (ODE). It computes the rate of change of the state vector `x` at a given arclength `s`.
 
 - **Arguments:**
-  - `self` (CannulaTorchCurvatureEstimator): The calling `CannulaTorchCurvatureEstimator` object.
   - `s` (float): The current value of the arclength.
   - `x` (12-by-1 float tensor): The current state vector `x = [p, R]`, where `p` is a 3D point and `R` is a 3x3 rotation matrix.
 
 - **Returns:**
-  - A 12-by-1 float tensor representing the rate of change of the state vector `x` at the specified arclength `s`.
+  - A 12-by-1 float tensor representing the rate of change of the state vector `x` at the specified arclength `s`. The first 3 elements are the derivatives of position `p`, and the remaining 9 elements represent the derivatives of the rotation matrix `R`.
 
 - **Usage:**
 ```python
@@ -89,7 +88,8 @@ The integrate method computes the 3D curve of the cannula using an integration s
 	dxds = estimator(s_val=torch.linspace(0, 1, 100))
 ```
 
-The forward method calculates the rate of change of the state vector x based on the Frenet-Serret ODE, which is essential for integrating the 3D curve of the cannula.
+This method describes the Frenet-Serret ODE, which governs the evolution of the CTCR's position and orientation along the curve as a function of arc-length `s`.
+
 
 #### `get_img_coordinates(self)`
 
