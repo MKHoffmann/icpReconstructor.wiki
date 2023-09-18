@@ -98,26 +98,6 @@ The u_hat method transforms the parameterized curvature into a skew-symmetric ma
 
 This method is responsible for numerically integrating the Serret-Frenet formulas to compute the CTCR's backbone based on the curvature parameters. It uses the selected integration method and ensures continuity constraints to ensure a smooth curve reconstruction.
 
-#### `ode(self, s, x)`
-
-- **Description:** This function represents the right-hand side of the Frenet-Serret ordinary differential equation (ODE). It computes the rate of change of the state vector `x` at a given arclength `s`.
-
-- **Arguments:**
-  - `self` (CannulaTorchCurvatureEstimator): The calling `CannulaTorchCurvatureEstimator` object.
-  - `s` (float): The current value of the arclength.
-  - `x` (12-by-1 float tensor): The current state vector `x = [p, R]`, where `p` is a 3D point and `R` is a 3x3 rotation matrix.
-
-- **Returns:**
-  - A 12-by-1 float tensor representing the rate of change of the state vector `x` at the specified arclength `s`. The first 3 elements are the derivatives of position `p`, and the remaining 9 elements represent the derivatives of the rotation matrix `R`.
-
-- **Usage:**
-```python
-	estimator = CannulaTorchCurvatureEstimator(...)
-	dxds = estimator(s_val=torch.linspace(0, 1, 100))
-```
-
-The forward method calculates the rate of change of the state vector x based on the Frenet-Serret ODE, which is essential for integrating the 3D curve of the cannula.
-
 
 #### `ode(self, s, x)`
 
@@ -130,4 +110,123 @@ The forward method calculates the rate of change of the state vector x based on 
 - **Returns:**
   - A 12-by-1 casadi.MX vector representing the rate of change of the state vector `x` at the specified arclength `s`. The first 3 elements are the derivatives of position `p`, and the remaining 9 elements represent the derivatives of the rotation matrix `R`.
 
-This method is crucial for solving the Frenet-Serret ODE, which governs the evolution of the CTCR's position and orientation along the curve as a function of arc-length `s`.
+This method describes the Frenet-Serret ODE, which governs the evolution of the CTCR's position and orientation along the curve as a function of arc-length `s`.
+
+
+#### `get_img_coordinates(self)`
+
+- **Description:** This method returns the image coordinates of reconstruction after projection to all images. In the first call, the projection is performed using the camera calibration parameters stored in the attribute `self.camera_calibration_parameters` and stores in `self.__bb_pixel_coordinates`. Subsequent calls use the stored pixel coordinates, as these should not change during optimization. Recomputation can be enforced by calling `reset_bb_pixel_coordinates`.
+
+- **Returns:**
+  - A list of m-by-2 matrices containing the image coordinates of the computed backbone points in each image. Each entry in the list corresponds to a different image and contains image coordinates of the backbone points projected onto that image's plane.
+
+This method is essential for obtaining the image coordinates of the CTCR's backbone points, which can be used for various downstream tasks such as point correspondences and error calculations.
+
+
+#### `get_pixel_diff_idx(self, ctcr_img_coordinates, img_idx_data)`
+
+- **Description:** This function computes the closest reconstruction pixel index for each pixel on the Concentric Tube Continuum Robot (CTCR) in image coordinates and returns the index of the closest point along with the corresponding CTCR points, sorted by the camera index.
+
+- **Arguments:**
+  - `ctcr_img_coordinates` (m-by-2 int): Coordinates of CTCR pixels in image coordinates.
+  - `img_idx_data` (m-by-1 int): Vector containing the index that identifies the image from which each `ctcr_img_coordinates` entry was taken.
+
+- **Returns:**
+  - A tuple containing two elements:
+    - `idx_min_dist` (list): A list of indices representing the closest reconstruction pixel index for each CTCR pixel.
+    - `ctcr_img_coordinates_sorted` (list): A list of arrays containing the CTCR pixel coordinates, sorted by the camera index.
+
+- **Usage:**
+
+```python
+# Example usage of get_pixel_diff_idx method
+estimator = CannulaTorchCurvatureEstimator(...)
+ctcr_pixel_coordinates = [...]  # Replace with the CTCR pixel coordinates
+image_indices = [...]  # Replace with the image indices corresponding to each pixel
+closest_pixel_indices, sorted_ctcr_coordinates = estimator.get_pixel_diff_idx(ctcr_pixel_coordinates, image_indices)
+```
+The get_pixel_diff_idx function calculates the index of the closest reconstruction pixel for each CTCR pixel in image coordinates, providing valuable information for various applications, such as tracking and visualization.
+
+#### `pixel_diff(self, ctcr_img_coordinates, img_idx_data)`
+
+- **Description:** This function computes the distances between each Concentric Tube Continuum Robot (CTCR) pixel and its closest reconstruction point in image coordinates. It utilizes previously computed correspondences to determine these distances.
+
+- **Arguments:**
+  - `ctcr_img_coordinates` (m-by-2 tensor): A tensor containing the image coordinates of CTCR pixels.
+  - `img_idx_data` (m-by-1 tensor): A tensor containing the index that identifies the image from which each point in `ctcr_img_coordinates` was taken.
+
+- **Returns:**
+  - `diffs` (tensor): A tensor containing the distances between each CTCR pixel and its closest reconstruction point in image coordinates.
+
+- **Usage:**
+
+```python
+# Example usage of pixel_diff method
+estimator = CannulaTorchCurvatureEstimator(...)
+ctcr_pixel_coordinates = torch.tensor([...])  # Replace with the CTCR pixel coordinates
+image_indices = torch.tensor([...])  # Replace with the image indices corresponding to each pixel
+distances = estimator.pixel_diff(ctcr_pixel_coordinates, image_indices)
+```
+
+The pixel_diff function calculates the distances between CTCR pixels and their closest reconstruction points, which is valuable for evaluating the accuracy of the reconstruction and other analysis tasks.
+
+#### `get_backbone_diff_idx(self, ctcr_img_coordinates, img_idx_data)`
+
+- **Description:** This function computes, for each backbone point in image coordinates, the index of the closest CTCR pixel. It establishes correspondences between backbone points and CTCR pixels, helping to determine the closest CTCR pixel for each backbone point.
+
+- **Arguments:**
+  - `ctcr_img_coordinates` (m-by-2 int): Coordinates of CTCR pixels in image coordinates.
+  - `img_idx_data` (m-by-1 int): A vector containing the index that identifies the image from which each `ctcr_img_coordinates` entry was taken.
+
+- **Returns:**
+  - A tensor or list containing the indices of the closest CTCR pixel for each backbone point in image coordinates.
+
+The get_backbone_diff_idx function establishes correspondences between backbone points and CTCR pixels in image coordinates, providing essential information for various applications, such as point tracking and analysis.
+
+
+#### `backbone_diff(self, ctcr_img_coordinates, img_idx_data)`
+
+- **Description:** This function computes the distance of each CTCR pixel to the closest reconstruction point in image coordinates. It measures the discrepancy between the CTCR pixel coordinates and the corresponding reconstructed point coordinates.
+
+- **Arguments:**
+  - `ctcr_img_coordinates` (m-by-2 np.array): The image coordinates of CTCR pixels.
+  - `img_idx_data` (m-by-1 np.array): The index that identifies the image from which each CTCR pixel in `ctcr_img_coordinates` was taken.
+
+- **Returns:**
+  - A tensor containing the distances between each CTCR pixel and its closest reconstruction point in image coordinates.
+
+You can use this function to quantify the differences between the positions of CTCR pixels and their corresponding reconstructed points, which can be valuable for various analysis and evaluation tasks.
+
+#### `backbone_loss(self, img_coordinates, img_idx_data)`
+
+- **Description:** This function computes the average distance of each backbone point to the corresponding CTCR pixel in image coordinates. It calculates a measure of the overall discrepancy between the reconstructed backbone points and the corresponding CTCR pixels.
+
+- **Arguments:**
+  - `img_coordinates` (m-by-2 np.array): The image coordinates of CTCR pixels.
+  - `img_idx_data` (m-by-1 np.array): The index that identifies the image from which each CTCR pixel in `img_coordinates` was taken.
+
+- **Returns:**
+  - A scalar value representing the average distance between the reconstructed backbone points and the corresponding CTCR pixels in image coordinates.
+
+You can use this function to quantify the quality of the reconstruction by measuring how closely the reconstructed backbone points match the CTCR pixel positions. A lower value indicates a better match.
+
+#### `loss(self, img_coordinates, img_idx_data)`
+
+- **Description:** This method combines two cost functions, `pixel_loss` and `backbone_loss`, as a weighted sum using the parameter `w` as the weight.
+
+- **Arguments:**
+  - `img_coordinates` (m-by-2 np.array): An array containing the image coordinates of CTCR pixels.
+  - `img_idx_data` (m-by-1 np.array): An array containing the index of the image from which each point in `img_coordinates` was captured.
+
+- **Returns:**
+  - $J = (1-w)\cdot \text{pixel loss} + w\cdot\text{backbone loss}$
+
+If $w \le 0$, the backbone loss is not computed. If $w \ge 1$, the pixel loss is not computed. If $w = 0$, the loss is equal to the pixel loss. If $w = 1$, the loss is equal to the backbone loss. The `casadi.cse` function is used to perform common subexpression elimination to optimize the computational efficiency of the loss expression.
+
+#### `reset_bb_pixel_coordinates(self)`
+
+- **Description:** This method resets the backbone pixel coordinates to `None`, ensuring that they are recomputed the next time they are needed. While this function can be useful when camera parameters change, it is typically not necessary. It's important to note that calling this function may increase computation time, as the backbone pixel coordinates will be recomputed instead of reused. This results in a larger computational graph in Casadi than necessary.
+
+- **Usage:** This function can be called to clear and reset the backbone pixel coordinates, allowing the computation of these coordinates to be performed again when needed.
+
+It's worth noting that calling this function should be done sparingly and with consideration of its potential impact on computational efficiency. We introduced it for reasons, long forgotten... but it's still here.

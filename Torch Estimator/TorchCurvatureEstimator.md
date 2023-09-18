@@ -209,6 +209,19 @@ You can use this function to quantify the differences between the positions of C
 
 You can use this function to quantify the quality of the reconstruction by measuring how closely the reconstructed backbone points match the CTCR pixel positions. A lower value indicates a better match.
 
+#### `loss(self, img_coordinates, img_idx_data)`
+
+- **Description:** This method computes the combined loss as a weighted sum of two separate cost functions: `pixel_loss` and `backbone_loss`. The weight `w` determines the contribution of each cost function to the overall loss.
+
+- **Arguments:**
+  - `img_coordinates` (m-by-2 tensor): A tensor containing the image coordinates of CTCR pixels.
+  - `img_idx_data` (m-by-1 tensor): A tensor containing the index of the image from which each point in `img_coordinates` was captured.
+
+- **Returns:**
+  - $J = (1-w)\cdot \text{pixel loss} + w\cdot\text{backbone loss}$
+
+If $w \le 0$, the backbone loss is not computed. If $w \ge 1$, the pixel loss is not computed. If $w = 0$, the loss is equal to the pixel loss. If $w = 1$, the loss is equal to the backbone loss.
+
 
 #### `loss_3d_dist(self, s, pts)`
 
