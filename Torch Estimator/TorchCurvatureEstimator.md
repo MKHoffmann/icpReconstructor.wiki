@@ -1,6 +1,6 @@
 # TorchCurvatureEstimator Class
 
-The `TorchCurvatureEstimator` class implements a PyTorch-based estimator for the curvature of a CTCR. It is designed for reconstructing the backbone of a Curved Tube CTCR Reconstruction (CTCR) by integrating Serret-Frenet formulas and projecting the resulting 3D curve onto provided images. This class allows for parameterization of the curvature and various customization options.
+The `TorchCurvatureEstimator` class implements a PyTorch-based estimator for the curvature of a CTCR. It is designed for reconstructing the backbone of a Concentric Tube Continuum Robot (CTCR) by integrating the Serret-Frenet formulas and projecting the resulting 3D curve onto provided images. This class allows for parameterization of the curvature and various customization options.
 The `TorchCurvatureEstimator` class inherits from `torch.nn.Module`, so it can be treated like neural networks in standard PyTorch, allowing the optimization using all the tools PyTorch provides. This includes saving and loading, optimizers like ADAM, or learning rate schedulers.
 
 ## Class Overview
@@ -12,11 +12,11 @@ def __init__(self, l, camera_calibration_parameters, p0=torch.zeros(3, 1), p0_pa
              uy=None, uz=None, optimize=[True, True, False], n_steps=50, w=0., method='midpoint', dist_norm=2, continuous_u=[False, False, True], random_init=[False]*3):
 ```
 
-In the following, n will be the number of polynomials used to approximate the each curvature `ux, uy`, and `uz`. It is typically set to be the number of tubes that make up the CTCR.
+In the following, `n` will be the number of polynomials used to approximate the each curvature `ux, uy`, and `uz`. It is typically set to be the number of tubes that make up the CTCR.
 
 - **Arguments:**
 	- `l` (n-by-1 tensor): List of lengths corresponding to the polynomials used for curvature estimation.
-	- `camera_calibration_parameters` (list of dictionaries of length n): A list of dictionaries containing camera calibration parameters.
+	- `camera_calibration_parameters` (list of dicts of length n): A list of dictionaries containing camera calibration parameters.
 	- `p0` (3-by-1 tensor): Initial 3D point where the CTCR exits the actuation unit in world coordinates.
 	- `p0_parametric` (boolean): If True, the initial position p0 is estimated as well.
 	- `R0` (3-by-3 or 4-by-1 tensor): Initial orientation of the exiting CTCR. Can be a 3x3 matrix from SO(3) or, if R0_parametric is True, a tensor of shape (4,). The matrix can be parametrized using quaternions.
@@ -27,8 +27,8 @@ In the following, n will be the number of polynomials used to approximate the ea
 	- `w` (double): Weighting of the two cost functions (0 for only tracking pixel distances to the CTCR).
 	- `method` (str): Integration method for reconstruction, such as "midpoint" or others.
 	- `dist_norm` (int): Order of the metric used to penalize distances. Higher values give more cost to large errors.
-	- `continuous_u` (list of 3 booleans): If True, the corresponding curvature `[ux, uy, uz]` is enforced to be continuous.
-	- `random_init` (list of 3 booleans): If True, the corresponding curvature `[ux, uy, uz]` is randomly initialized.
+	- `continuous_u` (list of 3 booleans): If True and `u*` is not of type TorchCurvature, the corresponding curvature `[ux, uy, uz]` is enforced to be continuous.
+	- `random_init` (list of 3 booleans): If True and `u*` is not of type TorchCurvature, the corresponding curvature `[ux, uy, uz]` is randomly initialized.
 
 ### Inheritance
 
