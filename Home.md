@@ -53,3 +53,6 @@ Explore our curated list of references, including research papers, articles, and
 
 If you find our project valuable for your research or work, please consider citing it using the following format:
 
+[Author(s)]. "Concentric Tube Continuum Robots (CTCRs) Reconstruction." [Publication Date]. [Project Repository URL].
+
+![Project Logo/Icon Placeholder](project_logo.png)
