@@ -1,14 +1,14 @@
-# Concentric Tube Continuum Robots (CTCRs) Reconstructor
+# Iterative Closest Point Reconstructor for Robotics
 
 ![Project Logo/Icon Placeholder](project_logo.png)
 
-Welcome to the documentation for the Concentric Tube Continuum Robots (CTCRs) Reconstructor project! This wiki serves as a comprehensive resource for understanding and utilizing the various aspects of CTCRs, their reconstruction, and related topics. Whether you're a researcher, developer, or enthusiast, you'll find valuable information and guides here.
+Welcome to the documentation for the Iterative Closest Point Reconstructor Reconstructor project!
 
 ## Overview
 
-Concentric Tube Continuum Robots (CTCRs) are a fascinating class of medical robots used for minimally invasive procedures. These robots consist of multiple nested, flexible tubes that can be manipulated to reach remote areas within the human body. The reconstruction of CTCRs involves reconstructing the shape and position of the robot's components, enabling precise control and navigation during medical interventions.
+This project arose from our work "name" on the shape estimation of continuum robots (CR), more precisely concentric tube continuum robots we pülan on using for minimally invasive neurosurgery procedures. The reconstruction of CRs involves finding the backbone -- the central line -- of the robot.
 
-This project focuses on the reconstruction of CTCRs using advanced mathematical and computational techniques. We aim to provide tools and methods for accurately modeling and controlling CTCRs in various medical scenarios, ultimately improving patient outcomes and the effectiveness of minimally invasive procedures.
+Here, we aim to provide tools and methods for reproducing the results from our work and to enable other's to find their robot's shape.
 
 ## Table of Contents
 
