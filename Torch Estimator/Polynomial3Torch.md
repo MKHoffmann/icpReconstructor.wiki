@@ -1,6 +1,6 @@
 # Polynomial3Torch Class
 
-The `Polynomial3Torch` class represents a parameterization of degree 3 polynomials using PyTorch. The parameters represent the function's values and slopes at the start and end of the domain.
+The `Polynomial3Torch` class produces a parameterization of degree 3 polynomials using PyTorch. The parameters represent the function's values and slopes at the start and end of the domain.
 Each row of `u_p` corresponds to this curvature's `[u(s0), u'(s0), u(s1), u'(s1))]`. The function is then defined as
 $u(s) = a(s-s0)^3 + b(s-s0)^2 + c(s-s0) + d$ with:
 
@@ -48,11 +48,10 @@ $$ d = u(s0) $$
 
 ## Usage
 
-To use the `Polynomial3Torch` class, you can create an instance and access the curvature parameterization through the `u` attribute. You can also generate polynomial functions using the `get_u_fun` method.
+To use the `Polynomial3Torch` class, you can create an instance and access the curvature parameterization through the `u_p` attribute. You can also generate polynomial functions using the `get_u_fun` method.
 
 ```python
 # Example usage of Polynomial3Torch
-from torch import nn
 
 # Create an instance of Polynomial3Torch
 n_polynomials = 5

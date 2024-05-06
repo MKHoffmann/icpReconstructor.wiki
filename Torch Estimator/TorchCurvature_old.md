@@ -1,6 +1,7 @@
 # TorchCurvature Class
 
-The `TorchCurvature` class is an abstract base class used for defining parameterized curvature functions in PyTorch. It is designed for use in the context of 3D reconstruction of curves, particularly for calculating curvature values. This class is intended to be subclassed, and subclasses should implement the `get_u_fun` method.
+The `TorchCurvature` class is an abstract base class used for defining parameterized curvature functions in PyTorch. It is designed for use in the context of 3D reconstruction of CRs, particularly for calculating curvature values for `TorchMovingFrame` objects.
+This class is intended to be subclassed, and subclasses should implement the `get_u_fun` method.
 
 ## Class Overview
 

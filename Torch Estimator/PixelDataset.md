@@ -1,6 +1,6 @@
-# CannulaPixelDataset Class
+# PixelDataset Class
 
-The `CannulaPixelDataset` class represents a dataset of pixel positions that correspond to a Curved Tube Cannula Reconstruction (CTCR) task. It is designed to store pixel positions along with their corresponding camera indices.
+The `PixelDataset` class represents a dataset of pixel positions that correspond to the continuum robot to reconstruct. It is designed to store pixel positions along with their corresponding camera indices.
 
 ## Class Overview
 
@@ -35,5 +35,5 @@ pixel_positions = [
 
 ### Create an instance of CannulaPixelDataset
 ```python
-dataset = CannulaPixelDataset(pixel_positions)
+dataset = PixelDataset(pixel_positions)
 ```

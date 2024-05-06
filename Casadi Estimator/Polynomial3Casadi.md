@@ -1,6 +1,18 @@
 # Polynomial3Casadi Class
 
-The `Polynomial3Casadi` class provides parameterization of degree 3 polynomials suitable for use with Casadi. These polynomials allow for easy initialization based on simulation results from physics-based models. The parameters for the polynomials are specified as `up(i,:) = [f(l[i-1]), f'(l[i-1]), f(l[i]), f'(l[i])]`, where `i` represents the index of the corresponding polynomial.
+The `Polynomial3Casadi` class produces a parameterization of degree 3 polynomials using CasADi. The parameters represent the function's values and slopes at the start and end of the domain.
+Each row of `u_p` corresponds to this curvature's `[u(s0), u'(s0), u(s1), u'(s1))]`. The function is then defined as
+$u(s) = a(s-s0)^3 + b(s-s0)^2 + c(s-s0) + d$ with:
+
+$$ T = s1-s0 $$
+
+$$ a = (2u(s0) - 2u(s1) + Tu'(s0) + Tu'(s1)) {1\over T^3} $$
+
+$$ b = -(3u(s0) - 3u(s1) + 2Tu'(s0) + Tu'(s1)) {1\over T^2}  $$
+
+$$ c = u'(s0) $$
+
+$$ d = u(s0) $$
 
 ## Class Overview
 
