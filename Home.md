@@ -17,7 +17,8 @@ This package requires you to provide the parameters of a camera-calibration, in 
 - R: The rotation matrix (3x3) describing the orientation of the first camera in world coordinates.
 - T: The translation vector (3x1) describing the position of the first camera in world coordinates.
 
-We chose this 
+We chose these formulations to be in line with the camera calibration implementation of [OpenCV](https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html) for stereo calibration. A tutorial can also the found [there](https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html).
+
 
 ## Examples
 
