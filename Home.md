@@ -1,58 +1,29 @@
-# Iterative Closest Point Reconstructor for Robotics
+# Iterative Closest Point Reconstructor for Continuum Robots
 
-![Project Logo/Icon Placeholder](project_logo.png)
-
-Welcome to the documentation for the Iterative Closest Point Reconstructor Reconstructor project!
+Welcome to the Wiki for the icpReconstructor. The corresponding repository provides the implementations and examples used in our publication "An iterative closest point algorithm for marker-free 3D shape registration of continuum robots". All of the implementations were done in Python.
 
 ## Overview
 
-This project arose from our work "name" on the shape estimation of continuum robots (CR), more precisely concentric tube continuum robots we pülan on using for minimally invasive neurosurgery procedures. The reconstruction of CRs involves finding the backbone -- the central line -- of the robot.
+This project arose from our work "An iterative closest point algorithm for marker-free 3D shape registration of continuum robots", available on [arXiv](https://arxiv.org/abs/2405.15336), on the shape estimation of continuum robots (CR), more precisely concentric tube continuum robots we plan on using for minimally invasive neurosurgery procedures. The reconstruction of CRs involves finding the backbone -- the central line -- of the robot.
 
-Here, we aim to provide tools and methods for reproducing the results from our work and to enable other's to find their robot's shape.
+Here, we aim to provide tools and methods for reproducing the results from our work and to enable other's to find their robot's shape. This package is built up in an object-oriented manner, so that user's can easily implement compatible sub-modules, backbone models and algorithms
 
-## Table of Contents
+## Prerequisites
 
-- [How to Start](#how-to-start)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Documentation](#documentation)
-- [Examples](#examples)
-- [Contributing](#contributing)
-- [References](#references)
-- [How to Cite](#how-to-cite)
+This package requires you to provide the parameters of a camera-calibration, in particular the following:
+- A: The cameras' intrinsic matrices (3x3) including focal lengths and principal point.
+- dist: The distortion coefficients (k1, k2, p1, p2, k3) for radial and tangential distortion.
+- P: The projection matrix (3x4) used to project 3D camera coordinates onto the image plane.
+- R: The rotation matrix (3x3) describing the orientation of the first camera in world coordinates.
+- T: The translation vector (3x1) describing the position of the first camera in world coordinates.
 
-## How to Start
-
-If you're new to CTCRs and their reconstruction, start by exploring our introductory guides. Learn about the fundamental concepts, benefits, and potential applications of CTCRs in the field of medicine.
-
-## Installation
-
-To begin working with our CTCR reconstruction tools, follow our step-by-step installation instructions. We support various platforms and environments, ensuring accessibility for all researchers and developers.
-
-## Usage
-
-Discover how to leverage our project's features and functionality for CTCR reconstruction. We provide detailed code examples, use cases, and scenarios to help you apply these techniques in real-world medical situations.
-
-## Documentation
-
-For in-depth information about the mathematical models, algorithms, and APIs used in CTCR reconstruction, refer to our comprehensive documentation. Explore classes, functions, and implementation details to gain a deeper understanding of the underlying principles.
+We chose this 
 
 ## Examples
 
-Explore our collection of real-world examples, code snippets, and tutorials to see CTCR reconstruction in action. Learn from practical use cases that demonstrate the capabilities and potential of these robots in medical procedures.
-
-## Contributing
-
-We welcome contributions from researchers and developers interested in advancing the field of CTCR reconstruction. Learn how to get involved, submit code contributions, report bugs, and become an active member of our community.
-
-## References
-
-Explore our curated list of references, including research papers, articles, and external libraries that have influenced and inspired our work. Properly cite external contributions that have played a role in the development of CTCR reconstruction techniques.
+Within this repository, we provide a set of examples on one set of binary images of a simulated concentric tube continuum robot. These include the One-Step and Multi-Step algorithms, presented in our work, but also different ways of warmstarting using image-processing algorithms and space-carving.
 
 ## How to Cite
 
 If you find our project valuable for your research or work, please consider citing it using the following format:
-
-[Author(s)]. "Concentric Tube Continuum Robots (CTCRs) Reconstruction." [Publication Date]. [Project Repository URL].
-
-![Project Logo/Icon Placeholder](project_logo.png)
+Hoffmann, M., Mühlenhoff, J., Ding, Z., Sattel T. , Flaßkamp, K., "An iterative closest point algorithm for marker-free 3D shape registration of continuum robots" arXiv preprint arXiv:2405.15336 (2024).

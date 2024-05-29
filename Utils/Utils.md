@@ -69,18 +69,18 @@ Converts 3D world coordinates to 2D pixel coordinates using camera calibration p
   - `A`: Camera intrinsic matrix.
   - `dist`: Distortion coefficients.
   - `P`: Projection matrix.
-  - `R`: Rotation matrix.
-  - `T`: Translation vector.
+  - `R`: Rotation matrix for the first camera in world coordinates.
+  - `T`: Translation vector for the first camera in world coordinates.
 - **Returns:**
   - 2D pixel coordinates.
 
 ### `fromWorld2ImgCasadi(pos, A, dist, P, R, T)`
-Casadi version of `fromWorld2Img` for optimization and control applications.
+CasADi version of `fromWorld2Img` for optimization and control applications.
 
 - **Arguments:**
   - Same as `fromWorld2Img`.
 - **Returns:**
-  - 2D pixel coordinates in Casadi format.
+  - 2D pixel coordinates in CasADi format.
 
 ### `spaceCarving(images, cam_params, x_bounds, y_bounds, z_bounds, resolution)`
 Performs space carving to reconstruct a 3D volume on a grid from multiple images.
@@ -116,4 +116,4 @@ A dataset class for managing pixel positions corresponding to a Continuum Robot 
   - `__len__`: Returns the number of pixels.
   - `__getitem__`: Retrieves a pixel and its corresponding image index.
 
-This documentation provides an overview of functions and classes designed for image processing, camera calibration, and 3D reconstruction tasks in Python, utilizing packages like NumPy, PyTorch, and Casadi.
+This documentation provides an overview of functions and classes designed for image processing, camera calibration, and 3D reconstruction tasks in Python, utilizing packages like NumPy, PyTorch, and CasADi.
