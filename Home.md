@@ -8,6 +8,22 @@ This project arose from our work "An iterative closest point algorithm for marke
 
 Here, we aim to provide tools and methods for reproducing the results from our work and to enable other's to find their robot's shape. This package is built up in an object-oriented manner, so that user's can easily implement compatible sub-modules, backbone models and algorithms
 
+## Installation
+This package is available via PyPI:
+```
+pip install icpReconstructor
+```
+It requires the following packages:
+- PyTorch
+- CasADi
+- NumPy
+- torchdiffeq     
+- scikit-learn
+- scikit-image
+- tqdm
+- NetworkX
+- SciPy
+
 ## Prerequisites
 
 This package requires you to provide the parameters of a camera-calibration, in particular the following:
@@ -17,8 +33,7 @@ This package requires you to provide the parameters of a camera-calibration, in 
 - R: The rotation matrix (3x3) describing the orientation of the first camera in world coordinates.
 - T: The translation vector (3x1) describing the position of the first camera in world coordinates.
 
-We chose these formulations to be in line with the camera calibration implementation of [OpenCV](https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html) for stereo calibration. A tutorial can also the found [there](https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html).
-
+We chose these formulations to be in line with the camera calibration implementation of [OpenCV](https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html) for stereo calibration. A tutorial can also the found [here](https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html).
 
 ## Examples
 
